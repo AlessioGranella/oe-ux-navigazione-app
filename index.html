@@ -103,7 +103,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .mini .shell{min-height:420px}
 .rail{grid-template-columns:72px minmax(0,1fr)}
 .rail .s-head{justify-content:center;padding:0}
-.rail .logo{padding:6px 8px}
+.rail .logo{padding:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px}
 .rail .it{justify-content:center;padding:0;position:relative}
 .rail .s-foot{justify-content:center}
 .tip{position:absolute;left:62px;background:#111;color:#fff;font-size:12px;padding:6px 10px;white-space:nowrap;z-index:4}
@@ -144,7 +144,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <main>
 <h1>Navigazione standard delle app OE</h1>
 <p class="lead">Ogni nuova app dell'ecosistema usa la stessa barra laterale e la stessa barra in alto. Cambia solo l'area dei contenuti.</p>
-<div class="meta">Wireframe v3 · 18 dicembre 2026 · brand generico, in scala di grigi · costruito a partire da LinkedIn Personal Branding, LinkedIn Company Pages, Video Making e Proposal Designer</div>
+<div class="meta">Wireframe v4 · 18 dicembre 2026 · brand generico, in scala di grigi · costruito a partire da LinkedIn Personal Branding, LinkedIn Company Pages, Video Making e Proposal Designer</div>
 
 <nav class="toc scroll">
   <a href="#wireframe">Wireframe</a><a href="#confronto">Confronto con le app di oggi</a><a href="#varianti">Varianti</a><a href="#secondo-livello">Secondo livello</a><a href="#stati">Stati delle voci</a><a href="#regole">Regole e misure</a>
@@ -199,7 +199,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 
 <div class="legend">
  <ol>
-  <li><span class="m">1</span><div><b>Testata</b>Logo dell'ecosistema. Alta 64 px come la barra in alto. <span class="o">Obbligatoria.</span></div></li>
+  <li><span class="m">1</span><div><b>Testata</b>Logo dell'ecosistema. Con la barra compressa si vede solo il monogramma (o l'icona dell'app), mai il logo tagliato. Alta 64 px come la barra in alto. <span class="o">Obbligatoria.</span></div></li>
   <li><span class="m">2</span><div><b>Nome dell'app</b>In serif, massimo due righe. Sotto, una riga di descrizione. Il nome dell'utente non va qui. <span class="o">Obbligatorio; descrizione facoltativa.</span></div></li>
   <li><span class="m">3</span><div><b>Contesto di lavoro</b>Selettore del cliente, brand o progetto su cui si lavora: cambia i dati di tutta l'app. <span class="o">Facoltativo, solo se l'app ha più contesti.</span></div></li>
   <li><span class="m">4</span><div><b>Azione di creazione</b>Un solo bottone «+ Nuovo …» per l'oggetto principale dell'app (post, video, proposta). Non si ripete come voce di menu. <span class="o">Facoltativo.</span></div></li>
@@ -252,7 +252,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <figure>
  <div class="wf mini"><div class="shell rail">
   <aside class="side">
-   <div class="s-head"><span class="logo">L</span></div>
+   <div class="s-head"><span class="logo" title="Monogramma">M</span></div>
    <div class="s-nav" style="padding:12px 8px">
           <div class="it"><b>+</b></div>
      <div class="it on"><i class="ic"></i></div>
@@ -264,7 +264,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
   </aside>
   <div class="main"><header class="top"><span class="crumb">Gruppo uno / <b>Panoramica</b></span><span class="user" style="margin-left:auto"><span class="av">MC</span></span></header><div class="content"><div class="free">Il contenuto si allarga</div></div></div>
  </div></div>
- <figcaption><b>Barra compressa.</b> 72 px, solo icone. L'etichetta compare al passaggio del mouse e al focus. Il contesto e il nome dell'app si nascondono; la scelta resta salvata per l'utente.</figcaption>
+ <figcaption><b>Barra compressa.</b> 72 px, solo icone. In testata il logo lascia il posto al monogramma. L'etichetta compare al passaggio del mouse e al focus. Il contesto e il nome dell'app si nascondono; la scelta resta salvata per l'utente.</figcaption>
 </figure>
 
 <figure>
@@ -344,7 +344,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <figure>
  <div class="wf mini"><div class="shell rail">
   <aside class="side">
-   <div class="s-head"><span class="logo">L</span></div>
+   <div class="s-head"><span class="logo" title="Monogramma">M</span></div>
    <div class="s-nav" style="padding:12px 8px;position:relative">
      <div class="it"><b>+</b></div>
      <div class="it"><i class="ic"></i></div>
@@ -415,6 +415,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <thead><tr><th>Elemento</th><th>Valore</th></tr></thead>
 <tbody>
 <tr><td>Barra laterale</td><td>280 px aperta, 72 px compressa, a tutta altezza, fissa</td></tr>
+<tr><td>Logo nella testata</td><td>Aperta: logo intero alto 22 px. Compressa: solo monogramma, 28 × 28 px, centrato</td></tr>
 <tr><td>Testata della barra e barra in alto</td><td>64 px, allineate</td></tr>
 <tr><td>Voce di navigazione</td><td>44 px di altezza, icona 20 px, 12 px tra icona ed etichetta</td></tr>
 <tr><td>Etichetta di gruppo</td><td>12 px, maiuscolo, 24 px di spazio sopra</td></tr>

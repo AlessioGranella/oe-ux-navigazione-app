@@ -30,6 +30,7 @@ a{color:inherit}
 .side :focus-visible{outline-color:var(--oe-pop)}
 .s-head{height:64px;flex:none;display:flex;align-items:center;padding:0 var(--oe-space-m);border-bottom:1px solid rgba(255,255,255,.14)}
 .s-head img{height:22px;display:block}
+.logo-mark{display:none;width:28px;height:28px;color:var(--oe-white)}
 .s-scroll{flex:1;overflow-y:auto;overflow-x:hidden}
 .s-app{padding:var(--oe-space-m) var(--oe-space-m) var(--oe-space-s)}
 .s-app .app-name{font-family:var(--oe-font-serif);font-weight:400;font-size:28px;line-height:1.1;margin:0;color:var(--oe-white)}
@@ -70,7 +71,8 @@ a{color:inherit}
 /* compressa */
 .is-collapsed .s-app,.is-collapsed .s-ctx,.is-collapsed .grp,.is-collapsed .lbl,.is-collapsed .cnt,.is-collapsed .soon,.is-collapsed .ver{display:none}
 .is-collapsed .s-head{justify-content:center;padding:0}
-.is-collapsed .s-head img{width:28px;height:22px;object-fit:cover;object-position:left}
+.is-collapsed .logo-full{display:none}
+.is-collapsed .logo-mark{display:block}
 .is-collapsed .s-new{padding:var(--oe-space-s) var(--oe-space-xs)}
 .is-collapsed .btn-new{justify-content:center;padding:10px 0}
 .is-collapsed .s-nav{padding:var(--oe-space-xs)}
@@ -226,7 +228,7 @@ a{color:inherit}
 
  <!-- ========== BARRA LATERALE ========== -->
  <aside class="side" id="side" aria-label="Navigazione dell'app">
-  <div class="s-head"><img src="ds-kit/components/logo-white.svg" alt="OpenEconomics"></div>
+  <div class="s-head"><img class="logo-full" src="ds-kit/components/logo-white.svg" alt="OpenEconomics"><svg class="logo-mark" viewBox="0 0 80 81" role="img" aria-label="OpenEconomics"><path d="M39.7979 0C17.817 0 0 17.9241 0 40.0386C0 62.1532 17.817 80.0849 39.7979 80.0849C61.779 80.0849 79.6108 62.1606 79.6108 40.0386C79.6108 17.9166 61.7937 0 39.7979 0ZM63.2876 63.6825H16.3156V16.4173H63.2802V63.6899L63.2876 63.6825Z" fill="currentColor"/></svg></div>
   <div class="s-scroll">
    <div class="s-app">
     <div class="app-name">LinkedIn Company Pages</div>
