@@ -86,6 +86,15 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
   background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(0,0,0,.045) 12px 13px)}
 .m{position:absolute;top:-9px;left:-9px;z-index:3;width:22px;height:22px;border-radius:50%;background:var(--note);color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
 .legend .m{position:static;display:inline-block}
+.chev{margin-left:auto;font-size:16px;line-height:1;color:var(--dt);width:16px;text-align:center}
+.sub{position:relative;margin:0 0 4px}
+.sub::before{content:"";position:absolute;left:21px;top:0;bottom:0;border-left:1px solid #5a5a5a}
+.it.ch{height:40px;padding-left:42px;font-size:13.5px}
+.it.par{font-weight:700;color:#fff}
+.fly{position:absolute;left:66px;width:220px;background:#3a3a3a;color:var(--dt);box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:4;padding:6px 0}
+.fly .fh{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dm);padding:8px 14px 6px}
+.fly .it,.rail .fly .it{height:40px;padding:0 14px;font-size:13.5px;justify-content:flex-start}
+.crumb3{font-size:14px;color:var(--tm)}.crumb3 b{color:var(--t)}
 .pad{padding:16px 4px 4px 14px}
 .top .m{top:-17px;left:-4px}
 .crumb,.saved{white-space:nowrap}
@@ -118,7 +127,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .states .side{padding:10px 12px}
 .states .cap{font-size:12px;color:var(--dm);padding:4px 12px 8px}
-.it.hov{background:var(--d2)}
+.it.hov{background:#5e5e5e;color:#fff}
 .it.focus{outline:2px solid #fff;outline-offset:-2px}
 .switch{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:400px}
 .pop{position:absolute;left:220px;top:52px;width:340px;background:var(--w);border:1px solid var(--b);box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:4}
@@ -135,10 +144,10 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <main>
 <h1>Navigazione standard delle app OE</h1>
 <p class="lead">Ogni nuova app dell'ecosistema usa la stessa barra laterale e la stessa barra in alto. Cambia solo l'area dei contenuti.</p>
-<div class="meta">Wireframe v2 · 18 dicembre 2026 · brand generico, in scala di grigi · costruito a partire da LinkedIn Personal Branding, LinkedIn Company Pages, Video Making e Proposal Designer</div>
+<div class="meta">Wireframe v3 · 18 dicembre 2026 · brand generico, in scala di grigi · costruito a partire da LinkedIn Personal Branding, LinkedIn Company Pages, Video Making e Proposal Designer</div>
 
 <nav class="toc scroll">
-  <a href="#wireframe">Wireframe</a><a href="#confronto">Confronto con le app di oggi</a><a href="#varianti">Varianti</a><a href="#stati">Stati delle voci</a><a href="#regole">Regole e misure</a>
+  <a href="#wireframe">Wireframe</a><a href="#confronto">Confronto con le app di oggi</a><a href="#varianti">Varianti</a><a href="#secondo-livello">Secondo livello</a><a href="#stati">Stati delle voci</a><a href="#regole">Regole e misure</a>
 </nav>
 
 <!-- ================= WIREFRAME PRINCIPALE ================= -->
@@ -160,6 +169,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
      <div class="it"><i class="ic"></i>Approvazioni</div>
      <div class="grp">Gruppo due</div>
      <div class="it"><i class="ic"></i>Carica i dati</div>
+     <div class="it"><i class="ic"></i>Analisi<span class="chev">▸</span></div>
      <div class="it off"><i class="ic"></i>Report mensile<span class="tag">In arrivo</span></div>
    </div>
    <div class="s-foot"><span class="m">6</span><span>Versione 0.1.2 · Beta</span><span class="coll" title="Comprimi"></span></div>
@@ -185,7 +195,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
  </div>
 </div></div>
 
-<div class="key"><span><i style="background:#2f2f2f"></i>Grigio scuro = fondo scuro del brand (oggi viola scuro)</span><span><i style="background:#dedede"></i>Grigio chiaro pieno = voce attiva e contatori (oggi lime)</span><span><i style="background:#3b3b3b"></i>Bottone scuro = azione principale (oggi bluette)</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 4px,#ccc 4px 5px)"></i>Tratteggio = zona libera della singola app</span></div>
+<div class="key"><span><i style="background:#2f2f2f"></i>Grigio scuro = fondo scuro del brand (oggi viola scuro)</span><span><i style="background:#dedede"></i>Grigio chiaro pieno = voce attiva e contatori (oggi lime)</span><span><i style="background:#3b3b3b"></i>Bottone scuro = azione principale (oggi bluette)</span><span><i style="background:#5e5e5e"></i>Grigio medio = voce al passaggio del mouse (oggi bluette pieno)</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 4px,#ccc 4px 5px)"></i>Tratteggio = zona libera della singola app</span></div>
 
 <div class="legend">
  <ol>
@@ -193,11 +203,11 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
   <li><span class="m">2</span><div><b>Nome dell'app</b>In serif, massimo due righe. Sotto, una riga di descrizione. Il nome dell'utente non va qui. <span class="o">Obbligatorio; descrizione facoltativa.</span></div></li>
   <li><span class="m">3</span><div><b>Contesto di lavoro</b>Selettore del cliente, brand o progetto su cui si lavora: cambia i dati di tutta l'app. <span class="o">Facoltativo, solo se l'app ha più contesti.</span></div></li>
   <li><span class="m">4</span><div><b>Azione di creazione</b>Un solo bottone «+ Nuovo …» per l'oggetto principale dell'app (post, video, proposta). Non si ripete come voce di menu. <span class="o">Facoltativo.</span></div></li>
-  <li><span class="m">5</span><div><b>Navigazione</b>Voci raggruppate, ognuna con icona ed etichetta. Un solo livello: niente sottomenu. A destra della voce può stare un contatore o il tag «In arrivo». <span class="o">Obbligatoria.</span></div></li>
+  <li><span class="m">5</span><div><b>Navigazione</b>Voci raggruppate, ognuna con icona ed etichetta. Una voce può avere sottopagine: si apre con la freccia (vedi <a href="#secondo-livello">Secondo livello</a>). A destra della voce può stare un contatore o il tag «In arrivo». <span class="o">Obbligatoria.</span></div></li>
   <li><span class="m">6</span><div><b>Piede</b>Versione e fase del rilascio a sinistra, pulsante per comprimere la barra a destra. Nient'altro. <span class="o">Obbligatorio.</span></div></li>
  </ol>
  <ol>
-  <li><span class="m">7</span><div><b>Dove sei</b>Gruppo / pagina. Nelle app a passi diventa «Passo 3 di 11». <span class="o">Obbligatorio.</span></div></li>
+  <li><span class="m">7</span><div><b>Dove sei</b>Gruppo / pagina (/ sottopagina). Nelle app a passi diventa «Passo 3 di 11». <span class="o">Obbligatorio.</span></div></li>
   <li><span class="m">8</span><div><b>Stato del salvataggio</b>«Salvato alle 19:37», «Salvataggio…», «Non salvato». <span class="o">Solo se l'app salva bozze.</span></div></li>
   <li><span class="m">9</span><div><b>Ricerca</b>Cerca dentro l'app. <span class="o">Facoltativa.</span></div></li>
   <li><span class="m">10</span><div><b>Commenti</b>Un solo bottone con il numero di commenti aperti; apre il pannello a destra, dove si legge e si scrive. <span class="o">Obbligatorio.</span></div></li>
@@ -304,6 +314,67 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 </figure>
 </div>
 
+<!-- ================= SECONDO LIVELLO ================= -->
+<h2 id="secondo-livello">Secondo livello</h2>
+<p>Quando una sezione ha più pagine, la voce diventa un contenitore: un clic la apre e mostra le sottopagine sotto di sé. I livelli sono al massimo due.</p>
+<div class="grid2">
+
+<figure>
+ <div class="wf mini"><div class="shell">
+  <aside class="side">
+   <div class="s-head"><span class="logo">LOGO</span></div>
+   <div class="s-nav">
+     <div class="grp">Gruppo uno</div>
+     <div class="it"><i class="ic"></i>Panoramica</div>
+     <div class="it par"><i class="ic"></i>Analisi<span class="chev">▾</span></div>
+     <div class="sub">
+       <div class="it ch">Pubblico</div>
+       <div class="it ch on">Contenuti</div>
+       <div class="it ch">Concorrenti<span class="cnt">2</span></div>
+     </div>
+     <div class="it"><i class="ic"></i>Strategia<span class="chev">▸</span></div>
+     <div class="it"><i class="ic"></i>Calendario</div>
+   </div>
+  </aside>
+  <div class="main"><header class="top"><span class="crumb3">Gruppo uno / Analisi / <b>Contenuti</b></span></header><div class="content"><div class="free">Pagina «Contenuti»</div></div></div>
+ </div></div>
+ <figcaption><b>Barra aperta.</b> La sottopagina attiva ha il fondo pieno; la voce che la contiene resta aperta e in grassetto, senza fondo. Le sottopagine non hanno icona, partono allineate all'etichetta e sono legate alla voce da un filetto verticale. Il percorso in alto mostra i tre passaggi.</figcaption>
+</figure>
+
+<figure>
+ <div class="wf mini"><div class="shell rail">
+  <aside class="side">
+   <div class="s-head"><span class="logo">L</span></div>
+   <div class="s-nav" style="padding:12px 8px;position:relative">
+     <div class="it"><b>+</b></div>
+     <div class="it"><i class="ic"></i></div>
+     <div class="it on" style="position:relative"><i class="ic"></i>
+       <div class="fly" style="top:-6px"><div class="fh">Analisi</div><div class="it">Pubblico</div><div class="it on">Contenuti</div><div class="it">Concorrenti<span class="cnt">2</span></div></div>
+     </div>
+     <div class="it"><i class="ic"></i></div>
+     <div class="it"><i class="ic"></i></div>
+   </div>
+   <div class="s-foot"><span class="coll" style="transform:scaleX(-1)"></span></div>
+  </aside>
+  <div class="main"><header class="top"><span class="crumb3">Analisi / <b>Contenuti</b></span></header><div class="content"><div class="free"></div></div></div>
+ </div></div>
+ <figcaption><b>Barra compressa.</b> L'icona della voce prende il fondo pieno se dentro c'è la pagina attiva. Al passaggio del mouse, o con un clic, si apre un pannello a fianco con il nome della voce e le sue sottopagine.</figcaption>
+</figure>
+</div>
+
+<h3>Regole</h3>
+<table class="stack">
+<thead><tr><th>Caso</th><th>Comportamento</th></tr></thead>
+<tbody>
+<tr><td>Voce con sottopagine</td><td>Non è una pagina: il clic apre o chiude l'elenco. Freccia a destra, verso destra se chiusa e verso il basso se aperta.</td></tr>
+<tr><td>Più voci aperte</td><td>Si possono tenere aperte più voci insieme; la barra ricorda quali sono aperte.</td></tr>
+<tr><td>Pagina attiva in una sottopagina</td><td>All'apertura dell'app la voce che la contiene è già aperta.</td></tr>
+<tr><td>Sottopagine</td><td>Da 2 a 8. Una sola sottopagina non ha senso: diventa una voce normale.</td></tr>
+<tr><td>Terzo livello</td><td>Non esiste. Se serve, la sezione diventa un gruppo o si usano le schede dentro la pagina.</td></tr>
+<tr><td>Contatori</td><td>Sulla sottopagina che li riguarda; la voce chiusa mostra un punto per dire che dentro c'è qualcosa.</td></tr>
+<tr><td>Telefono</td><td>Nel cassetto le voci si aprono come nella barra aperta.</td></tr>
+</tbody></table>
+
 <!-- ================= STATI ================= -->
 <h2 id="stati">Stati delle voci</h2>
 <p>Un solo modo di mostrare ogni stato, uguale in tutte le app.</p>
@@ -314,6 +385,8 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
  <div class="side"><div class="cap">Focus da tastiera</div><div class="it focus"><i class="ic"></i>Calendario</div></div>
  <div class="side"><div class="cap">Con contatore</div><div class="it"><i class="ic"></i>Spunti<span class="cnt">5</span></div></div>
  <div class="side"><div class="cap">In arrivo</div><div class="it off"><i class="ic"></i>Report<span class="tag">In arrivo</span></div></div>
+ <div class="side"><div class="cap">Con sottopagine, chiusa</div><div class="it"><i class="ic"></i>Analisi<span class="chev">▸</span></div></div>
+ <div class="side"><div class="cap">Con sottopagina attiva</div><div class="it par"><i class="ic"></i>Analisi<span class="chev">▾</span></div><div class="sub"><div class="it ch on">Contenuti</div></div></div>
 </div>
 
 <!-- ================= REGOLE ================= -->
@@ -325,6 +398,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <thead><tr><th>Se è…</th><th>Va…</th></tr></thead>
 <tbody>
 <tr><td>Una sezione dell'app</td><td>Nella navigazione della barra laterale</td></tr>
+<tr><td>Più pagine della stessa sezione</td><td>Nelle sottopagine della voce (secondo livello)</td></tr>
 <tr><td>La creazione dell'oggetto principale</td><td>Nel bottone «+ Nuovo» sopra la navigazione</td></tr>
 <tr><td>Un'azione che vale solo per la pagina</td><td>Nell'intestazione della pagina, a destra</td></tr>
 <tr><td>Un'azione che vale ovunque (commenti, Claude, aiuto)</td><td>Nella barra in alto</td></tr>
@@ -347,7 +421,8 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <tr><td>Bottoni della barra in alto</td><td>36 px di altezza, 8 px tra uno e l'altro</td></tr>
 <tr><td>Pannello a destra</td><td>400 px, spinge il contenuto</td></tr>
 <tr><td>Cassetto mobile</td><td>Sotto i 900 px</td></tr>
-<tr><td>Voci per barra</td><td>Al massimo 12; oltre, si raggruppano diversamente</td></tr>
+<tr><td>Sottopagina</td><td>40 px di altezza, testo a 46 px dal bordo (allineato all'etichetta della voce), senza icona</td></tr>
+<tr><td>Voci per barra</td><td>Al massimo 12 di primo livello; ogni voce da 2 a 8 sottopagine</td></tr>
 <tr><td>Testo più piccolo</td><td>12 px</td></tr>
 </tbody></table>
 </div>

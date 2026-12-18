@@ -40,20 +40,33 @@ a{color:inherit}
 .s-ctx select option{color:var(--oe-black)}
 .s-new{padding:var(--oe-space-s) var(--oe-space-m) var(--oe-space-xs)}
 .btn-new{width:100%;display:flex;align-items:center;gap:var(--oe-space-3);padding:10px 12px;border:1px solid rgba(255,255,255,.55);font-weight:500;color:var(--oe-white)}
-.btn-new:hover{background:rgba(255,255,255,.12);border-color:var(--oe-white);color:var(--oe-white)}
+.btn-new:hover{background:var(--oe-accent);border-color:var(--oe-accent);color:var(--oe-white)}
 .s-nav{padding:0 var(--oe-space-s) var(--oe-space-m)}
 .grp{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);padding:var(--oe-space-m) var(--oe-space-3) 6px;white-space:nowrap}
 .it{width:100%;height:44px;display:flex;align-items:center;gap:var(--oe-space-3);padding:0 var(--oe-space-3);color:var(--oe-white);font-weight:400;text-decoration:none;white-space:nowrap;position:relative}
-.it:not(.is-active):hover,.it:not(.is-active):focus-visible{background:rgba(255,255,255,.12);color:var(--oe-white)}
-.it.is-active:hover{color:var(--oe-pop-on)}
+.side a,.side a:hover,.side button,.side button:hover{color:var(--oe-white);text-decoration:none}
+.it:not(.is-active):not([aria-disabled=true]):hover,.it:not(.is-active):focus-visible{background:var(--oe-accent);color:var(--oe-white)}
+.side .it.is-active,.side .it.is-active:hover{color:var(--oe-pop-on)}
 .it.is-active{background:var(--oe-pop);color:var(--oe-pop-on);font-weight:500}
 .it[aria-disabled=true]{color:rgba(255,255,255,.62);cursor:default}
-.it[aria-disabled=true]:hover{background:none;color:rgba(255,255,255,.62)}
+.side .it[aria-disabled=true],.side .it[aria-disabled=true]:hover{background:none;color:rgba(255,255,255,.62)}
+.it--parent .chev{margin-left:auto;width:16px;height:16px;transition:transform var(--oe-dur-fast) var(--oe-ease)}
+.it--parent[aria-expanded=true] .chev{transform:rotate(90deg)}
+.it--parent.has-active{font-weight:600}
+.it--parent .dot{display:none}
+.it--parent[aria-expanded=false].has-count .dot{display:block;margin-left:auto;width:7px;height:7px;background:var(--oe-pop)}
+.it--parent[aria-expanded=false].has-count .chev{margin-left:var(--oe-space-xs)}
+.sub{position:relative;margin-bottom:4px}
+.sub[hidden]{display:none}
+.sub::before{content:"";position:absolute;left:21px;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.22)}
+.it--child{height:40px;padding-left:44px;font-size:14px}
 .cnt{margin-left:auto;background:var(--oe-pop);color:var(--oe-pop-on);font-family:var(--oe-font-mono);font-size:12px;font-weight:500;padding:2px 7px}
 .soon{margin-left:auto;font-size:12px;border:1px solid rgba(255,255,255,.4);padding:0 6px}
+.side .s-foot .icon-btn{color:rgba(255,255,255,.75)}
+.side .s-foot .icon-btn:hover{color:var(--oe-white)}
 .s-foot{height:56px;flex:none;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;padding:0 var(--oe-space-m);font-size:12px;color:rgba(255,255,255,.6);white-space:nowrap}
 .icon-btn{width:36px;height:36px;display:grid;place-items:center}
-.side .icon-btn:hover{background:rgba(255,255,255,.12);color:var(--oe-white)}
+.side .icon-btn:hover{background:var(--oe-accent);color:var(--oe-white)}
 /* compressa */
 .is-collapsed .s-app,.is-collapsed .s-ctx,.is-collapsed .grp,.is-collapsed .lbl,.is-collapsed .cnt,.is-collapsed .soon,.is-collapsed .ver{display:none}
 .is-collapsed .s-head{justify-content:center;padding:0}
@@ -64,6 +77,15 @@ a{color:inherit}
 .is-collapsed .it{justify-content:center;padding:0}
 .is-collapsed .it[data-n]::after{content:"";position:absolute;top:8px;right:12px;width:7px;height:7px;background:var(--oe-pop)}
 .is-collapsed .s-foot{justify-content:center;padding:0}
+.is-collapsed .sub,.is-collapsed .chev,.is-collapsed .dot{display:none!important}
+.is-collapsed .side .it--parent.has-active{background:var(--oe-pop);color:var(--oe-pop-on)}
+.fly{position:fixed;z-index:45;width:240px;background:var(--oe-bg-dark);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.35);padding:6px}
+.fly[hidden]{display:none}
+.fly-h{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);padding:8px 10px 6px}
+.fly a.it{height:40px;padding:0 10px;font-size:14px;color:var(--oe-white);text-decoration:none}
+.fly a.it:not(.is-active):hover{background:var(--oe-accent);color:var(--oe-white)}
+.fly a.it.is-active{background:var(--oe-pop);color:var(--oe-pop-on)}
+.fly .cnt{margin-left:auto}
 .is-collapsed .s-foot .icon-btn svg{transform:scaleX(-1)}
 .tip{position:fixed;z-index:40;background:var(--oe-black);color:var(--oe-white);font-size:13px;font-weight:400;padding:6px 10px;pointer-events:none;white-space:nowrap}
 
@@ -196,6 +218,7 @@ a{color:inherit}
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
 </svg>
 
@@ -217,8 +240,18 @@ a{color:inherit}
    <nav class="s-nav">
     <div class="grp">Set up</div>
     <a class="it" href="#" data-tip="Il brand"><svg class="i"><use href="#i-sliders"/></svg><span class="lbl">Il brand</span></a>
-    <a class="it" href="#" data-tip="Analisi"><svg class="i"><use href="#i-search"/></svg><span class="lbl">Analisi</span></a>
-    <a class="it" href="#" data-tip="Strategia"><svg class="i"><use href="#i-trend"/></svg><span class="lbl">Strategia</span></a>
+    <button class="it it--parent" type="button" aria-expanded="true" aria-controls="sub-analisi" data-key="analisi"><svg class="i"><use href="#i-search"/></svg><span class="lbl">Analisi</span><span class="dot"></span><svg class="i chev"><use href="#i-right"/></svg></button>
+    <div class="sub" id="sub-analisi">
+     <a class="it it--child" href="#"><span class="lbl">Pubblico</span></a>
+     <a class="it it--child" href="#"><span class="lbl">Contenuti</span></a>
+     <a class="it it--child" href="#"><span class="lbl">Concorrenti</span><span class="cnt">2</span></a>
+    </div>
+    <button class="it it--parent" type="button" aria-expanded="false" aria-controls="sub-strategia" data-key="strategia"><svg class="i"><use href="#i-trend"/></svg><span class="lbl">Strategia</span><span class="dot"></span><svg class="i chev"><use href="#i-right"/></svg></button>
+    <div class="sub" id="sub-strategia" hidden>
+     <a class="it it--child" href="#"><span class="lbl">Obiettivi</span></a>
+     <a class="it it--child" href="#"><span class="lbl">Pillar editoriali</span></a>
+     <a class="it it--child" href="#"><span class="lbl">Tono di voce</span></a>
+    </div>
     <div class="grp">Piano editoriale</div>
     <a class="it is-active" href="#" aria-current="page" data-tip="Panoramica"><svg class="i"><use href="#i-grid"/></svg><span class="lbl">Panoramica</span></a>
     <a class="it" href="#" data-tip="Calendario"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Calendario</span></a>
@@ -341,7 +374,7 @@ window.OE_DATA = {
   };
   syncCollapse();
   $('collapse').addEventListener('click', () => {
-    app.classList.toggle('is-collapsed');
+    app.classList.toggle('is-collapsed'); closeFly();
     syncCollapse();
     try { localStorage.setItem('oe-nav-collapsed', app.classList.contains('is-collapsed') ? '1' : '0'); } catch (e) {}
   });
@@ -361,15 +394,58 @@ window.OE_DATA = {
   });
 
   // voci di navigazione (esempio: solo lo stato attivo)
-  document.querySelectorAll('.s-nav .it:not([aria-disabled])').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelectorAll('.s-nav .it').forEach(x => { x.classList.remove('is-active'); x.removeAttribute('aria-current'); });
+  const groupOf = el => { let p = (el.closest('.sub') ? el.closest('.sub').previousElementSibling : el).previousElementSibling; while (p && !p.classList.contains('grp')) p = p.previousElementSibling; return p ? p.textContent : ''; };
+  function activate(a) {
+    document.querySelectorAll('.s-nav .it').forEach(x => { x.classList.remove('is-active', 'has-active'); x.removeAttribute('aria-current'); });
     a.classList.add('is-active'); a.setAttribute('aria-current', 'page');
+    const sub = a.closest('.sub'), parent = sub && sub.previousElementSibling;
+    let path = groupOf(a) + ' / ';
+    if (parent) { parent.classList.add('has-active'); setOpen(parent, true); path += parent.querySelector('.lbl').textContent + ' / '; }
+    document.querySelector('.crumb span').textContent = path;
     document.querySelector('.crumb b').textContent = a.querySelector('.lbl').textContent;
-    document.querySelector('.crumb span').textContent = findGroup(a) + ' / ';
-    app.classList.remove('nav-open');
-  }));
-  function findGroup(a) { let p = a.previousElementSibling; while (p && !p.classList.contains('grp')) p = p.previousElementSibling; return p ? p.textContent : ''; }
+    app.classList.remove('nav-open'); closeFly();
+  }
+  document.querySelectorAll('.s-nav a.it:not([aria-disabled])').forEach(a => a.addEventListener('click', e => { e.preventDefault(); activate(a); }));
+
+  // voci con sottopagine: aperte o chiuse, ricordate per l'utente
+  let open = {};
+  try { open = JSON.parse(localStorage.getItem('oe-nav-open') || '{}'); } catch (e) {}
+  function setOpen(btn, v) {
+    btn.setAttribute('aria-expanded', v); $(btn.getAttribute('aria-controls')).hidden = !v;
+    open[btn.dataset.key] = v; try { localStorage.setItem('oe-nav-open', JSON.stringify(open)); } catch (e) {}
+  }
+  document.querySelectorAll('.it--parent').forEach(btn => {
+    if (btn.dataset.key in open) setOpen(btn, open[btn.dataset.key]);
+    if ($(btn.getAttribute('aria-controls')).querySelector('.cnt')) btn.classList.add('has-count');
+    btn.addEventListener('click', () => {
+      if (app.classList.contains('is-collapsed') && !wide.matches) return showFly(btn, true);
+      setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+    });
+    btn.addEventListener('mouseenter', () => { if (app.classList.contains('is-collapsed') && !wide.matches) showFly(btn); });
+    btn.addEventListener('mouseleave', leaveSoon);
+  });
+
+  // barra compressa: pannello a comparsa con le sottopagine
+  const fly = document.createElement('div'); fly.className = 'fly'; fly.hidden = true; document.body.appendChild(fly);
+  let flyFor = null, ft = 0;
+  function showFly(btn, focus) {
+    clearTimeout(ft); tip.hidden = true;
+    if (flyFor === btn && !fly.hidden) return;
+    flyFor = btn;
+    fly.innerHTML = '<div class="fly-h"></div>';
+    fly.firstChild.textContent = btn.querySelector('.lbl').textContent;
+    $(btn.getAttribute('aria-controls')).querySelectorAll('a.it').forEach(a => {
+      const c = a.cloneNode(true); fly.appendChild(c);
+      c.addEventListener('click', e => { e.preventDefault(); activate(a); });
+    });
+    const r = btn.getBoundingClientRect();
+    fly.style.left = (r.right + 8) + 'px'; fly.style.top = Math.min(r.top - 6, innerHeight - 200) + 'px'; fly.hidden = false;
+    if (focus) fly.querySelector('a').focus();
+  }
+  function closeFly() { fly.hidden = true; flyFor = null; }
+  function leaveSoon() { clearTimeout(ft); ft = setTimeout(() => { if (!fly.matches(':hover') && !(flyFor && flyFor.matches(':hover')) && !fly.contains(document.activeElement)) closeFly(); }, 250); }
+  fly.addEventListener('mouseleave', leaveSoon);
+  document.addEventListener('click', e => { if (!fly.hidden && !fly.contains(e.target) && !(flyFor && flyFor.contains(e.target))) closeFly(); });
 
   // contesto
   $('ctx').addEventListener('change', e => { document.querySelector('.ph p').textContent = 'Novembre 2026 · pagina ' + e.target.value; });
@@ -401,7 +477,7 @@ window.OE_DATA = {
   $('tab-cm').addEventListener('click', () => setTab('cm'));
   $('tab-ai').addEventListener('click', () => setTab('ai'));
   $('p-close').addEventListener('click', closePanel);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePanel(); app.classList.remove('nav-open'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePanel(); closeFly(); app.classList.remove('nav-open'); } });
 
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const answer = 'Risposta di esempio: in questo prototipo Claude non è collegato. Nell\'app vera qui arriva la risposta, con i dati della pagina che sta guardando.';
