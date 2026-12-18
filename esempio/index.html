@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<!-- Esempio di UI: LinkedIn Company Pages sulla navigazione standard delle app OE (wireframe v2).
+     Brand OpenEconomics, DS dal ds-kit della skill oe-frontend-brand (pin v0.8.0).
+     La barra laterale scura non è ancora un componente del DS: qui è scritta con i soli token semantici. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Company Pages · Panoramica</title>
+<meta name="claude:search" content="Esempio di interfaccia di un'app interna per gestire le pagine aziendali LinkedIn: barra laterale scura con le sezioni, barra in alto con commenti, assistente e utente, panoramica del mese con indicatori sui traguardi, grafico dei nuovi follower e stato dei post. Simile a una dashboard SaaS o a un pannello di piano editoriale.">
+<link rel="stylesheet" href="ds-kit/fonts.css">
+<link rel="stylesheet" href="ds-kit/colors_and_type.css">
+<link rel="stylesheet" href="ds-kit/components.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font-family:var(--oe-font-sans);font-weight:300;color:var(--oe-fg);background:var(--oe-bg-elev);font-size:15px;line-height:1.5}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oe-accent);outline-offset:2px}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:280px minmax(0,1fr) auto;height:100vh;transition:grid-template-columns var(--oe-dur-fast) var(--oe-ease)}
+.app.is-collapsed{grid-template-columns:72px minmax(0,1fr) auto}
+
+/* ---------- barra laterale (variante scura) ---------- */
+.side{background:var(--oe-bg-dark);color:var(--oe-white);display:flex;flex-direction:column;overflow:hidden;border-right:1px solid rgba(255,255,255,.08)}
+.side :focus-visible{outline-color:var(--oe-pop)}
+.s-head{height:64px;flex:none;display:flex;align-items:center;padding:0 var(--oe-space-m);border-bottom:1px solid rgba(255,255,255,.14)}
+.s-head img{height:22px;display:block}
+.s-scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+.s-app{padding:var(--oe-space-m) var(--oe-space-m) var(--oe-space-s)}
+.s-app .app-name{font-family:var(--oe-font-serif);font-weight:400;font-size:28px;line-height:1.1;margin:0;color:var(--oe-white)}
+.s-app p{margin:var(--oe-space-xs) 0 0;font-size:13px;color:rgba(255,255,255,.72)}
+.s-ctx{padding:var(--oe-space-xs) var(--oe-space-m) 0}
+.s-ctx label{display:block;font-size:12px;color:rgba(255,255,255,.72);margin-bottom:6px}
+.s-ctx select{width:100%;appearance:none;font:inherit;font-weight:400;color:var(--oe-white);background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1px solid rgba(255,255,255,.3);border-radius:0;padding:10px 40px 10px 12px}
+.s-ctx select option{color:var(--oe-black)}
+.s-new{padding:var(--oe-space-s) var(--oe-space-m) var(--oe-space-xs)}
+.btn-new{width:100%;display:flex;align-items:center;gap:var(--oe-space-3);padding:10px 12px;border:1px solid rgba(255,255,255,.55);font-weight:500;color:var(--oe-white)}
+.btn-new:hover{background:rgba(255,255,255,.08)}
+.s-nav{padding:0 var(--oe-space-s) var(--oe-space-m)}
+.grp{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);padding:var(--oe-space-m) var(--oe-space-3) 6px;white-space:nowrap}
+.it{width:100%;height:44px;display:flex;align-items:center;gap:var(--oe-space-3);padding:0 var(--oe-space-3);color:var(--oe-white);font-weight:400;text-decoration:none;white-space:nowrap;position:relative}
+.it:hover{background:rgba(255,255,255,.08)}
+.it.is-active{background:var(--oe-pop);color:var(--oe-pop-on);font-weight:500}
+.it[aria-disabled=true]{color:rgba(255,255,255,.62);cursor:default}
+.it[aria-disabled=true]:hover{background:none}
+.cnt{margin-left:auto;background:var(--oe-pop);color:var(--oe-pop-on);font-family:var(--oe-font-mono);font-size:12px;font-weight:500;padding:2px 7px}
+.soon{margin-left:auto;font-size:12px;border:1px solid rgba(255,255,255,.4);padding:0 6px}
+.s-foot{height:56px;flex:none;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;padding:0 var(--oe-space-m);font-size:12px;color:rgba(255,255,255,.6);white-space:nowrap}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center}
+.side .icon-btn:hover{background:rgba(255,255,255,.08)}
+/* compressa */
+.is-collapsed .s-app,.is-collapsed .s-ctx,.is-collapsed .grp,.is-collapsed .lbl,.is-collapsed .cnt,.is-collapsed .soon,.is-collapsed .ver{display:none}
+.is-collapsed .s-head{justify-content:center;padding:0}
+.is-collapsed .s-head img{width:28px;height:22px;object-fit:cover;object-position:left}
+.is-collapsed .s-new{padding:var(--oe-space-s) var(--oe-space-xs)}
+.is-collapsed .btn-new{justify-content:center;padding:10px 0}
+.is-collapsed .s-nav{padding:var(--oe-space-xs)}
+.is-collapsed .it{justify-content:center;padding:0}
+.is-collapsed .it[data-n]::after{content:"";position:absolute;top:8px;right:12px;width:7px;height:7px;background:var(--oe-pop)}
+.is-collapsed .s-foot{justify-content:center;padding:0}
+.is-collapsed .s-foot .icon-btn svg{transform:scaleX(-1)}
+.tip{position:fixed;z-index:40;background:var(--oe-black);color:var(--oe-white);font-size:13px;font-weight:400;padding:6px 10px;pointer-events:none;white-space:nowrap}
+
+/* ---------- colonna principale ---------- */
+.main{display:flex;flex-direction:column;overflow:hidden;container-type:inline-size}
+.top{height:64px;flex:none;background:var(--oe-white);border-bottom:1px solid var(--oe-gray-200);display:flex;align-items:center;gap:var(--oe-space-xs);padding:0 var(--oe-space-l)}
+.burger{display:none}
+.top>*{flex:none}
+.top>.crumb{flex:1 1 auto;min-width:0}
+.crumb{font-size:14px;color:var(--oe-gray-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--oe-black);font-weight:500}
+.saved{margin-right:var(--oe-space-xs);font-size:12px;color:var(--oe-gray-600);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.saved::before{content:"";width:7px;height:7px;background:var(--oe-green-700)}
+.top .icon-btn{color:var(--oe-gray-800)}
+.top .icon-btn:hover{background:var(--oe-gray-100)}
+.top .oe-btn{height:36px;white-space:nowrap}
+.top .oe-btn svg.i{width:18px;height:18px}
+.top .oe-btn[aria-pressed=true].oe-btn--secondary{background:var(--oe-accent-soft)}
+.num{font-family:var(--oe-font-mono);font-size:12px;background:var(--oe-accent);color:var(--oe-accent-on);padding:1px 6px}
+.user{display:flex;align-items:center;gap:var(--oe-space-xs);margin-left:var(--oe-space-xs);padding-left:var(--oe-space-s);border-left:1px solid var(--oe-gray-200);height:36px;font-weight:400;white-space:nowrap}
+.av{width:32px;height:32px;display:grid;place-items:center;background:var(--oe-bg-dark);color:var(--oe-white);font-size:12px;font-weight:600}
+.scroller{flex:1;overflow-y:auto}
+
+/* intestazione della pagina */
+.ph{background:var(--oe-white);border-bottom:1px solid var(--oe-gray-200);padding:var(--oe-space-m) var(--oe-space-l) var(--oe-space-l);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--oe-space-m);flex-wrap:wrap}
+.ph h1{margin:var(--oe-space-s) 0 6px}
+.ph p{margin:0;color:var(--oe-fg-soft)}
+.cta{display:inline-flex;gap:4px;text-decoration:none}
+.cta .oe-btn{height:52px;padding:0 var(--oe-space-m);font-size:16px}
+.cta .oe-btn:last-child{width:52px;padding:0;justify-content:center}
+
+/* contenuto */
+.content{padding:var(--oe-space-l)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--oe-space-s);margin:0 0 var(--oe-space-s)}
+.sec-h h4{margin:0}
+.sec-h span{font-size:13px;color:var(--oe-gray-600)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--oe-space-s)}
+.kpis .oe-kpi__value{color:var(--oe-black)}
+.kpis .oe-badge{align-self:flex-start}
+.kpis .oe-kpi:hover .oe-kpi__value{color:var(--oe-white)}
+.goal{font-size:13px;color:var(--oe-fg-soft);margin-top:6px}
+.bar{height:6px;background:var(--oe-gray-200);margin:var(--oe-space-s) 0}
+.bar i{display:block;height:100%;background:var(--oe-accent)}
+.oe-kpi:hover .bar{background:rgba(255,255,255,.25)}
+.oe-kpi:hover .bar i{background:var(--oe-on-dark-accent)}
+.oe-kpi:hover .goal{color:var(--oe-white)}
+.content .oe-fig{background:var(--oe-white);margin:var(--oe-space-l) 0 var(--oe-space-xl)}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--oe-space-s)}
+.st{padding:var(--oe-space-m);display:flex;flex-direction:column;gap:var(--oe-space-xs);background:var(--oe-white);border:1px solid var(--oe-gray-200)}
+.st-h{display:flex;justify-content:space-between;align-items:center;gap:var(--oe-space-s)}
+.st-h h3{font-family:var(--oe-font-sans);font-weight:500;font-size:18px;margin:0}
+.st-n{font-family:var(--oe-font-mono);font-size:13px;font-weight:500;min-width:32px;text-align:center;padding:4px 8px;border:1px solid var(--oe-gray-200)}
+.st.has .st-n{background:var(--oe-accent);color:var(--oe-accent-on);border-color:var(--oe-accent)}
+.st p{margin:0;font-size:14px;color:var(--oe-fg-soft)}
+.st a{color:var(--oe-accent);font-weight:500;text-underline-offset:3px}
+.st small{display:block;font-size:12px;color:var(--oe-gray-600);margin-top:2px}
+.sample{font-size:12px;color:var(--oe-gray-600);margin:var(--oe-space-m) 0 0}
+.foot{padding:var(--oe-space-m) var(--oe-space-l);border-top:1px solid var(--oe-gray-200);font-size:12px;color:var(--oe-gray-600);display:flex;justify-content:space-between;gap:var(--oe-space-s);flex-wrap:wrap}
+.foot a{color:inherit}
+
+/* ---------- pannello a destra ---------- */
+.panel{width:0;overflow:hidden;background:var(--oe-white);border-left:1px solid var(--oe-gray-200);display:flex;flex-direction:column;transition:width var(--oe-dur-fast) var(--oe-ease)}
+.app.has-panel .panel{width:400px}
+.p-head{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 var(--oe-space-s) 0 var(--oe-space-m);border-bottom:1px solid var(--oe-gray-200);min-width:400px}
+.p-head strong{font-weight:500}
+.panel .oe-tabs{padding:0 var(--oe-space-m);min-width:400px}
+.panel .oe-tab{background:none;border-top:0;border-left:0;border-right:0}
+.p-body{flex:1;overflow-y:auto;padding:var(--oe-space-m);min-width:400px}
+.p-body[hidden]{display:none}
+.cm{padding-bottom:var(--oe-space-s);margin-bottom:var(--oe-space-s);border-bottom:1px solid var(--oe-gray-200)}
+.cm-h{display:flex;align-items:center;gap:var(--oe-space-xs);font-size:13px}
+.cm-h b{font-weight:500}.cm-h span{color:var(--oe-gray-600)}
+.cm-h .av{color:var(--oe-white);width:28px;height:28px}
+.cm p{margin:6px 0 0;font-size:14px}
+.cm .ref{display:inline-block;font-size:12px;color:var(--oe-accent);margin-top:4px}
+.p-form{border-top:1px solid var(--oe-gray-200);padding:var(--oe-space-s) var(--oe-space-m) var(--oe-space-m);min-width:400px;display:flex;flex-direction:column;gap:var(--oe-space-xs)}
+.p-form textarea{width:100%;min-height:72px;font:inherit;font-weight:300;font-size:16px;border:1px solid var(--oe-gray-300);border-radius:0;padding:10px 12px;resize:vertical}
+.p-form .oe-btn{align-self:flex-end}
+.sugg{display:flex;flex-direction:column;gap:var(--oe-space-xs);margin-top:var(--oe-space-s)}
+.sugg button{text-align:left;border:1px solid var(--oe-gray-200);padding:10px 12px;font-size:14px;font-weight:400}
+.sugg button:hover{border-color:var(--oe-accent);color:var(--oe-accent)}
+.msg{font-size:14px;padding:10px 12px;margin-top:var(--oe-space-s);background:var(--oe-gray-100)}
+.msg.me{background:var(--oe-accent-soft);margin-left:var(--oe-space-l)}
+
+/* ---------- responsive ---------- */
+@container (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:860px){.saved,.top .lbl-t,.user .name{display:none}}
+@container (max-width:560px){.kpis,.states{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  .app,.app.is-collapsed{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:0 auto 0 0;width:280px;z-index:30;transform:translateX(-100%);transition:transform var(--oe-dur-fast) var(--oe-ease)}
+  .app.nav-open .side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .s-foot .icon-btn{display:none}
+  .burger{display:grid}
+  .top{padding:0 var(--oe-space-s)}
+  .crumb span,.top .icon-btn.opt{display:none}
+  .panel{position:fixed;inset:0 0 0 auto;z-index:35}
+  .app.has-panel .panel{width:min(400px,100vw)}
+  .ph{padding:var(--oe-space-m)}
+  .content{padding:var(--oe-space-m)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+ <symbol id="i-collapse" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M16 15l-3-3 3-3"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+ <!-- ========== BARRA LATERALE ========== -->
+ <aside class="side" id="side" aria-label="Navigazione dell'app">
+  <div class="s-head"><img src="ds-kit/components/logo-white.svg" alt="OpenEconomics"></div>
+  <div class="s-scroll">
+   <div class="s-app">
+    <div class="app-name">LinkedIn Company Pages</div>
+    <p>Analisi, strategia e piano editoriale delle pagine aziendali</p>
+   </div>
+   <div class="s-ctx">
+    <label for="ctx">Lavori su</label>
+    <select id="ctx"><option>OpenEconomics</option><option>Inrete</option><option>t33</option></select>
+   </div>
+   <div class="s-new"><button class="btn-new" type="button" data-tip="Nuovo post"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Nuovo post</span></button></div>
+   <nav class="s-nav">
+    <div class="grp">Set up</div>
+    <a class="it" href="#" data-tip="Il brand"><svg class="i"><use href="#i-sliders"/></svg><span class="lbl">Il brand</span></a>
+    <a class="it" href="#" data-tip="Analisi"><svg class="i"><use href="#i-search"/></svg><span class="lbl">Analisi</span></a>
+    <a class="it" href="#" data-tip="Strategia"><svg class="i"><use href="#i-trend"/></svg><span class="lbl">Strategia</span></a>
+    <div class="grp">Piano editoriale</div>
+    <a class="it is-active" href="#" aria-current="page" data-tip="Panoramica"><svg class="i"><use href="#i-grid"/></svg><span class="lbl">Panoramica</span></a>
+    <a class="it" href="#" data-tip="Calendario"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Calendario</span></a>
+    <a class="it" href="#" data-tip="Spunti · 5" data-n="5"><svg class="i"><use href="#i-bulb"/></svg><span class="lbl">Spunti</span><span class="cnt">5</span></a>
+    <a class="it" href="#" data-tip="Approvazioni"><svg class="i"><use href="#i-check"/></svg><span class="lbl">Approvazioni</span></a>
+    <div class="grp">Analytics</div>
+    <a class="it" href="#" data-tip="Carica i dati"><svg class="i"><use href="#i-upload"/></svg><span class="lbl">Carica i dati</span></a>
+    <a class="it" aria-disabled="true" data-tip="Report mensile · in arrivo"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Report mensile</span><span class="soon">In arrivo</span></a>
+   </nav>
+  </div>
+  <div class="s-foot"><span class="ver">Versione 0.1.2 · Beta</span><button class="icon-btn" id="collapse" type="button" aria-label="Comprimi la barra" data-tip="Espandi la barra"><svg class="i"><use href="#i-collapse"/></svg></button></div>
+ </aside>
+
+ <!-- ========== COLONNA PRINCIPALE ========== -->
+ <div class="main">
+  <header class="top">
+   <button class="icon-btn burger" id="burger" type="button" aria-label="Apri il menu"><svg class="i"><use href="#i-menu"/></svg></button>
+   <div class="crumb"><span>Piano editoriale / </span><b>Panoramica</b></div>
+   <div class="saved">Salvato alle 19:37</div>
+   <button class="icon-btn opt" type="button" aria-label="Cerca"><svg class="i"><use href="#i-search"/></svg></button>
+   <button class="oe-btn oe-btn--secondary oe-btn--sm" id="btn-cm" type="button" aria-pressed="false"><svg class="i"><use href="#i-msg"/></svg><span class="lbl-t">Commenti</span><span class="num">2</span></button>
+   <button class="oe-btn oe-btn--primary oe-btn--sm" id="btn-ai" type="button" aria-pressed="false"><svg class="i"><use href="#i-spark"/></svg><span class="lbl-t">Chiedi a Claude</span></button>
+   <button class="icon-btn opt" type="button" aria-label="Aiuto"><svg class="i"><use href="#i-help"/></svg></button>
+   <button class="user" type="button" aria-label="Menu utente"><span class="av">MC</span><span class="name">Martina Casani</span><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></button>
+  </header>
+
+  <div class="scroller">
+   <div class="ph">
+    <div>
+     <span class="oe-tag-chip oe-tag-chip--lime">Piano editoriale</span>
+     <h1>Panoramica</h1>
+     <p>Novembre 2026 · pagina OpenEconomics</p>
+    </div>
+    <a class="cta" href="#"><span class="oe-btn oe-btn--primary">Apri il report del mese</span><span class="oe-btn oe-btn--primary" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+   </div>
+
+   <div class="content">
+    <div class="sec-h"><h4 role="heading" aria-level="2">Novembre 2026 rispetto ai traguardi</h4><span>Ultimo caricamento dati: 2 dicembre 2026</span></div>
+    <div class="kpis">
+     <div class="oe-kpi oe-kpi--titled" tabindex="0"><div class="oe-kpi__label">Nuovi follower</div><div class="oe-kpi__value">113</div><div class="goal">traguardo 130</div><div class="bar"><i style="width:87%"></i></div><span class="oe-badge oe-badge--neutral">87% del traguardo</span></div>
+     <div class="oe-kpi oe-kpi--titled" tabindex="0"><div class="oe-kpi__label">Impression mediane per post</div><div class="oe-kpi__value">1.092</div><div class="goal">traguardo 1.200</div><div class="bar"><i style="width:91%"></i></div><span class="oe-badge oe-badge--neutral">91% del traguardo</span></div>
+     <div class="oe-kpi oe-kpi--titled" tabindex="0"><div class="oe-kpi__label">ER mediano per post</div><div class="oe-kpi__value">6,1%</div><div class="goal">traguardo 5,5%</div><div class="bar"><i style="width:100%"></i></div><span class="oe-badge oe-badge--success">Traguardo raggiunto</span></div>
+     <div class="oe-kpi oe-kpi--titled" tabindex="0"><div class="oe-kpi__label">Post nel mese</div><div class="oe-kpi__value">8</div><div class="goal">traguardo 8</div><div class="bar"><i style="width:100%"></i></div><span class="oe-badge oe-badge--success">Traguardo raggiunto</span></div>
+    </div>
+
+    <div class="oe-fig">
+     <div class="oe-fig__head"><span class="oe-figure-label">Grafico 1</span><p class="oe-fig__title">Nuovi follower al mese, giugno–novembre 2026</p></div>
+     <div data-oe-chart="follower"></div>
+    </div>
+
+    <div class="sec-h"><h4 role="heading" aria-level="2">Stato dei post</h4><span>Aggiornato in tempo reale</span></div>
+    <div class="states">
+     <div class="st"><div class="st-h"><h3>In ritardo</h3><span class="st-n">0</span></div><p>Niente in ritardo.</p></div>
+     <div class="st has"><div class="st-h"><h3>Da scrivere</h3><span class="st-n">1</span></div><p><a href="#">Best of 2026 (da definire)</a><small>05/01 · Gruppo e persone</small></p></div>
+     <div class="st"><div class="st-h"><h3>Da approvare</h3><span class="st-n">0</span></div><p>Nessun post in attesa.</p></div>
+     <div class="st"><div class="st-h"><h3>Da rivedere</h3><span class="st-n">0</span></div><p>Nessuna richiesta di modifica.</p></div>
+     <div class="st has"><div class="st-h"><h3>Spunti da scegliere</h3><span class="st-n">5</span></div><p><a href="#">5 spunti aspettano un sì, un no o un forse</a></p></div>
+     <div class="st"><div class="st-h"><h3>In uscita nei prossimi 7 giorni</h3><span class="st-n">0</span></div><p>Niente in uscita questa settimana.</p></div>
+    </div>
+    <p class="sample">KPI e stato dei post dallo screenshot dell'app; andamento dei follower, commenti e conversazione con Claude sono dati di esempio.</p>
+   </div>
+
+   <footer class="foot"><span>www.openeconomics.eu · Copyright © OpenEconomics Srl 2026</span><span><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></span></footer>
+  </div>
+ </div>
+
+ <!-- ========== PANNELLO A DESTRA ========== -->
+ <aside class="panel" id="panel" aria-label="Pannello laterale" aria-hidden="true">
+  <div class="p-head"><strong>Pannello</strong><button class="icon-btn" id="p-close" type="button" aria-label="Chiudi il pannello"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="oe-tabs" role="tablist">
+   <button class="oe-tab is-active" role="tab" id="tab-cm" aria-selected="true" type="button">Commenti</button>
+   <button class="oe-tab" role="tab" id="tab-ai" aria-selected="false" type="button">Chiedi a Claude</button>
+  </div>
+  <div class="p-body" id="body-cm">
+   <div class="cm"><div class="cm-h"><span class="av">GR</span><b>Giulia Romano</b><span>· ieri</span></div><p>Per il «Best of 2026» partirei dai tre post con più impression dell'anno.</p><span class="ref">Su: Da scrivere</span></div>
+   <div class="cm"><div class="cm-h"><span class="av">MC</span><b>Martina Casani</b><span>· oggi</span></div><p>Ok, preparo la bozza entro venerdì.</p><span class="ref">Su: Da scrivere</span></div>
+  </div>
+  <div class="p-body" id="body-ai" hidden>
+   <p style="margin:0;font-size:14px;color:var(--oe-fg-soft)">Claude conosce i dati di questa pagina. Prova con:</p>
+   <div class="sugg" id="sugg">
+    <button type="button">Perché i follower sono sotto il traguardo?</button>
+    <button type="button">Quali spunti scelgo per dicembre?</button>
+    <button type="button">Riassumi novembre in tre righe</button>
+   </div>
+   <div id="chat"></div>
+  </div>
+  <form class="p-form" id="p-form">
+   <label for="p-text" class="oe-eyebrow" id="p-lbl">Scrivi un commento</label>
+   <textarea id="p-text" placeholder="Scrivi qui"></textarea>
+   <button class="oe-btn oe-btn--primary oe-btn--sm" type="submit">Invia</button>
+  </form>
+ </aside>
+</div>
+
+<script>
+window.OE_DATA = {
+  follower: {
+    type: 'line',
+    categories: ['Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov'],
+    series: [{ label: 'Nuovi follower', values: [64, 71, 58, 89, 97, 113] }],
+    unit: 'nuovi follower al mese',
+    source: 'Dati di esempio',
+    area: true,
+    height: 220
+  }
+};
+</script>
+<script src="ds-kit/oe-charts.js" defer></script>
+<script>
+{
+  const app = document.getElementById('app');
+  const $ = id => document.getElementById(id);
+  const wide = matchMedia('(max-width:900px)');
+
+  // barra compressa: ricordata per l'utente
+  try { if (localStorage.getItem('oe-nav-collapsed') === '1') app.classList.add('is-collapsed'); } catch (e) {}
+  const syncCollapse = () => {
+    const c = app.classList.contains('is-collapsed');
+    $('collapse').setAttribute('aria-label', c ? 'Espandi la barra' : 'Comprimi la barra');
+  };
+  syncCollapse();
+  $('collapse').addEventListener('click', () => {
+    app.classList.toggle('is-collapsed');
+    syncCollapse();
+    try { localStorage.setItem('oe-nav-collapsed', app.classList.contains('is-collapsed') ? '1' : '0'); } catch (e) {}
+  });
+
+  // etichette al passaggio del mouse con la barra compressa
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+  const showTip = e => {
+    const t = e.currentTarget;
+    if (!app.classList.contains('is-collapsed') || wide.matches) return;
+    if (t.id === 'collapse') tip.textContent = 'Espandi la barra'; else tip.textContent = t.dataset.tip;
+    const r = t.getBoundingClientRect();
+    tip.style.left = (r.right + 8) + 'px'; tip.style.top = (r.top + r.height / 2 - 15) + 'px'; tip.hidden = false;
+  };
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mouseenter', showTip); el.addEventListener('focus', showTip);
+    el.addEventListener('mouseleave', () => tip.hidden = true); el.addEventListener('blur', () => tip.hidden = true);
+  });
+
+  // voci di navigazione (esempio: solo lo stato attivo)
+  document.querySelectorAll('.s-nav .it:not([aria-disabled])').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.s-nav .it').forEach(x => { x.classList.remove('is-active'); x.removeAttribute('aria-current'); });
+    a.classList.add('is-active'); a.setAttribute('aria-current', 'page');
+    document.querySelector('.crumb b').textContent = a.querySelector('.lbl').textContent;
+    document.querySelector('.crumb span').textContent = findGroup(a) + ' / ';
+    app.classList.remove('nav-open');
+  }));
+  function findGroup(a) { let p = a.previousElementSibling; while (p && !p.classList.contains('grp')) p = p.previousElementSibling; return p ? p.textContent : ''; }
+
+  // contesto
+  $('ctx').addEventListener('change', e => { document.querySelector('.ph p').textContent = 'Novembre 2026 · pagina ' + e.target.value; });
+
+  // cassetto mobile
+  $('burger').addEventListener('click', () => app.classList.toggle('nav-open'));
+  document.addEventListener('click', e => { if (app.classList.contains('nav-open') && !$('side').contains(e.target) && !$('burger').contains(e.target)) app.classList.remove('nav-open'); });
+
+  // pannello a destra: Commenti e Chiedi a Claude
+  let mode = null;
+  function setTab(m) {
+    mode = m;
+    $('tab-cm').classList.toggle('is-active', m === 'cm'); $('tab-cm').setAttribute('aria-selected', m === 'cm');
+    $('tab-ai').classList.toggle('is-active', m === 'ai'); $('tab-ai').setAttribute('aria-selected', m === 'ai');
+    $('body-cm').hidden = m !== 'cm'; $('body-ai').hidden = m !== 'ai';
+    $('p-lbl').textContent = m === 'cm' ? 'Scrivi un commento' : 'Chiedi a Claude';
+    $('btn-cm').setAttribute('aria-pressed', m === 'cm'); $('btn-ai').setAttribute('aria-pressed', m === 'ai');
+  }
+  function openPanel(m) {
+    if (app.classList.contains('has-panel') && mode === m) return closePanel();
+    app.classList.add('has-panel'); $('panel').setAttribute('aria-hidden', 'false'); setTab(m);
+  }
+  function closePanel() {
+    app.classList.remove('has-panel'); $('panel').setAttribute('aria-hidden', 'true'); mode = null;
+    $('btn-cm').setAttribute('aria-pressed', false); $('btn-ai').setAttribute('aria-pressed', false);
+  }
+  $('btn-cm').addEventListener('click', () => openPanel('cm'));
+  $('btn-ai').addEventListener('click', () => openPanel('ai'));
+  $('tab-cm').addEventListener('click', () => setTab('cm'));
+  $('tab-ai').addEventListener('click', () => setTab('ai'));
+  $('p-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePanel(); app.classList.remove('nav-open'); } });
+
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const answer = 'Risposta di esempio: in questo prototipo Claude non è collegato. Nell\'app vera qui arriva la risposta, con i dati della pagina che sta guardando.';
+  function ask(q) {
+    $('chat').insertAdjacentHTML('beforeend', '<div class="msg me">' + esc(q) + '</div><div class="msg">' + answer + '</div>');
+    $('sugg').hidden = true;
+  }
+  $('sugg').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+  $('p-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('p-text').value.trim(); if (!v) return;
+    if (mode === 'ai') ask(v);
+    else {
+      $('body-cm').insertAdjacentHTML('beforeend', '<div class="cm"><div class="cm-h"><span class="av">MC</span><b>Martina Casani</b><span>· adesso</span></div><p>' + esc(v) + '</p></div>');
+      const n = document.querySelector('#btn-cm .num'); n.textContent = +n.textContent + 1;
+    }
+    $('p-text').value = '';
+  });
+}
+</script>
+</body>
+</html>
