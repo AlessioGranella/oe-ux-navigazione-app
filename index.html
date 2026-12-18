@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigazione standard delle app OE</title>
+<meta name="claude:search" content="Wireframe in scala di grigi della navigazione comune a tutte le applicazioni dell'ecosistema: barra laterale sinistra e barra in alto, con zone numerate e annotate. Include il confronto tra le app esistenti, le varianti (sidebar compressa, navigazione a passi, pannello laterale, mobile), gli stati delle voci e le regole su dove va ogni elemento. Simile a una specifica di app shell o a un layout di dashboard SaaS.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#666,#a3a3a3);--line:light-dark(#dcdcdc,#333);--panel:light-dark(#f4f4f4,#1d1d1d);--note:#2563eb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.15;margin:64px 0 8px}
+h3{font-size:18px;margin:28px 0 8px}
+p{max-width:70ch;margin:0 0 12px}
+.lead{font-size:18px;color:var(--mute)}
+.meta{font-size:14px;color:var(--mute);margin-bottom:20px}
+nav.toc{display:flex;gap:18px;flex-wrap:nowrap;padding:12px 0;border-block:1px solid var(--line);margin:28px 0 8px;font-size:14px}
+nav.toc a{color:var(--ink);text-decoration:none;flex:none}nav.toc a:hover{text-decoration:underline}
+@media(min-width:900px){nav.toc{position:sticky;top:0;background:var(--bg);z-index:5}}
+html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--line)}
+td.std{background:light-dark(#eef3ff,#16223b);font-weight:500}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 40px;margin-top:20px;font-size:15px}
+.legend ol{margin:0;padding:0;list-style:none}
+.legend li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.legend b{display:block}
+.legend span.o{font-size:13px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid #999}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:32px}
+figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* ---------- wireframe (sempre chiaro: è una tavola) ---------- */
+.wf{--d:#2f2f2f;--d2:#454545;--dt:#e6e6e6;--dm:#a8a8a8;--act:#dedede;--w:#fff;--g:#f1f1f1;--b:#cfcfcf;--t:#1f1f1f;--tm:#777;
+  color-scheme:light;color:var(--t);font-size:14px;line-height:1.35;border:1px solid #bdbdbd;background:var(--g);position:relative}
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:640px}
+.side{background:var(--d);color:var(--dt);display:flex;flex-direction:column}
+.side>*{position:relative}
+.s-head{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--d2)}
+.logo{border:1px dashed var(--dm);color:var(--dm);font-size:12px;padding:6px 10px;letter-spacing:.04em}
+.waffle{display:grid;grid-template-columns:repeat(3,5px);gap:3px;padding:9px;border:1px solid var(--d2)}
+.waffle i{width:5px;height:5px;background:var(--dt)}
+.s-app{padding:20px 16px 18px;border-bottom:1px solid var(--d2)}
+.s-app .n{font-family:Georgia,"Times New Roman",serif;font-size:24px;line-height:1.1;color:#fff}
+.s-app .d{font-size:13px;color:var(--dm);margin-top:6px}
+.s-ctx{padding:14px 16px 0}
+.lbl{font-size:12px;color:var(--dm);margin-bottom:6px}
+.sel{border:1px solid var(--dm);padding:9px 12px;display:flex;justify-content:space-between;color:#fff}
+.s-new{padding:14px 16px 6px}
+.btn-o{border:1px solid var(--dt);padding:10px 12px;display:flex;gap:10px;align-items:center;color:#fff}
+.s-nav{padding:6px 12px 12px;flex:1}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dm);padding:18px 8px 6px}
+.it{height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;color:var(--dt)}
+.ic{width:18px;height:18px;border:1.5px solid currentColor;flex:none;opacity:.85}
+.it.on{background:var(--act);color:#111;font-weight:600}
+.it.off{color:#7c7c7c}
+.cnt{margin-left:auto;background:var(--act);color:#111;font-size:12px;font-weight:600;padding:1px 7px}
+.tag{margin-left:auto;border:1px solid #7c7c7c;font-size:12px;padding:0 6px}
+.s-foot{border-top:1px solid var(--d2);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dm)}
+.coll{width:22px;height:22px;border:1.5px solid var(--dm);position:relative}
+.coll::after{content:"";position:absolute;left:5px;top:3px;bottom:3px;border-left:1.5px solid var(--dm)}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{height:64px;background:var(--w);border-bottom:1px solid var(--b);display:flex;align-items:center;gap:10px;padding:0 24px}
+.top>*{position:relative}
+.crumb{font-size:14px;color:var(--tm)}.crumb b{color:var(--t);font-weight:600}
+.saved{font-size:12px;color:var(--tm);margin-left:auto;margin-right:6px}
+.tb{border:1px solid var(--b);height:36px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;background:var(--w);white-space:nowrap}
+.tb.sq{width:36px;padding:0;justify-content:center}
+.tb.pr{background:#3b3b3b;color:#fff;border-color:#3b3b3b}
+.badge{background:#e2e2e2;font-size:12px;padding:0 6px;font-weight:600}
+.user{display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid var(--b);height:36px;font-size:13px;white-space:nowrap}
+.av{width:32px;height:32px;background:#cfcfcf;display:grid;place-items:center;font-size:12px;font-weight:700}
+.content{padding:28px 32px;flex:1;display:flex;flex-direction:column;gap:20px}
+.ph{background:var(--w);border:1px dashed #b5b5b5;padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;position:relative}
+.chip{display:inline-block;background:#dedede;font-size:12px;padding:3px 8px;letter-spacing:.05em}
+.ph .h{font-family:Georgia,serif;font-size:30px;margin:8px 0 4px}
+.ph .s{color:var(--tm)}
+.free{flex:1;min-height:260px;position:relative;border:1px dashed #b5b5b5;display:grid;place-items:center;color:var(--tm);text-align:center;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(0,0,0,.045) 12px 13px)}
+.m{position:absolute;top:-9px;left:-9px;z-index:3;width:22px;height:22px;border-radius:50%;background:var(--note);color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.legend .m{position:static;display:inline-block}
+.pad{padding:16px 4px 4px 14px}
+.top .m{top:-17px;left:-4px}
+.crumb,.saved{white-space:nowrap}
+
+/* varianti */
+.mini .shell{min-height:420px}
+.rail{grid-template-columns:72px minmax(0,1fr)}
+.rail .s-head{justify-content:center;padding:0}
+.rail .logo{padding:6px 8px}
+.rail .it{justify-content:center;padding:0;position:relative}
+.rail .s-foot{justify-content:center}
+.tip{position:absolute;left:62px;background:#111;color:#fff;font-size:12px;padding:6px 10px;white-space:nowrap;z-index:4}
+.step{font-size:12px;font-family:ui-monospace,Menlo,monospace;width:22px;color:var(--dm)}
+.it.done .step{color:var(--dt)}
+.it.on .step{color:#111}
+.chk{margin-left:auto;font-size:12px;color:var(--dm)}
+.with-panel{grid-template-columns:150px minmax(0,1fr) 250px}
+.rp{background:var(--w);border-left:1px solid var(--b);display:flex;flex-direction:column;position:relative}
+.rp-h{height:64px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:600}
+.tabs{display:flex;border-bottom:1px solid var(--b);font-size:13px}
+.tabs span{padding:10px 14px}.tabs .on{border-bottom:2px solid #333;font-weight:600}
+.line{height:10px;background:#e4e4e4;margin:12px 16px 0}
+.line.s{width:55%}
+.input{margin:auto 16px 16px;border:1px solid var(--b);height:40px}
+.phone{width:300px;margin:0 auto;border:8px solid #2a2a2a;border-radius:28px;overflow:hidden;background:var(--g);height:560px;position:relative}
+.phone .top{padding:0 12px;height:56px}
+.burger{width:22px;display:grid;gap:4px}.burger i{height:2px;background:#333}
+.drawer{position:absolute;inset:56px 60px 0 0;background:var(--d);color:var(--dt);display:flex;flex-direction:column}
+.scrim{position:absolute;inset:56px 0 0 0;background:rgba(0,0,0,.35)}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.states .side{padding:10px 12px}
+.states .cap{font-size:12px;color:var(--dm);padding:4px 12px 8px}
+.it.hov{background:var(--d2)}
+.it.focus{outline:2px solid #fff;outline-offset:-2px}
+.switch{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:400px}
+.pop{position:absolute;left:220px;top:52px;width:340px;background:var(--w);border:1px solid var(--b);box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:4}
+.pop-h{padding:14px 16px;border-bottom:1px solid var(--b);font-size:12px;color:var(--tm);text-transform:uppercase;letter-spacing:.06em}
+.app{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #eee}
+.app .sq{width:32px;height:32px;background:#e1e1e1;flex:none}
+.app small{display:block;color:var(--tm);font-size:12px}
+.app.cur{background:#f3f3f3}.app.cur small::after{content:" · sei qui"}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Navigazione standard delle app OE</h1>
+<p class="lead">Ogni nuova app dell'ecosistema usa la stessa barra laterale e la stessa barra in alto. Cambia solo l'area dei contenuti.</p>
+<div class="meta">Wireframe v1 · 18 dicembre 2026 · brand generico, in scala di grigi · costruito a partire da LinkedIn Personal Branding, LinkedIn Company Pages, Video Making e Proposal Designer, con HubSpot come riferimento esterno</div>
+
+<nav class="toc scroll">
+  <a href="#wireframe">Wireframe</a><a href="#confronto">Confronto con le app di oggi</a><a href="#varianti">Varianti</a><a href="#stati">Stati delle voci</a><a href="#cambio-app">Cambio app</a><a href="#regole">Regole e misure</a>
+</nav>
+
+<!-- ================= WIREFRAME PRINCIPALE ================= -->
+<h2 id="wireframe">Il wireframe</h2>
+<p>Barra laterale scura a tutta altezza, barra in alto bianca solo sopra i contenuti. La testata della barra laterale e la barra in alto hanno la stessa altezza, così le due linee orizzontali si allineano.</p>
+
+<div class="scroll pad"><div class="wf" style="min-width:1080px">
+ <div class="shell">
+  <aside class="side">
+   <div class="s-head"><span class="m">1</span><span class="logo">LOGO</span><span class="waffle" title="Cambia app"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+   <div class="s-app"><span class="m">2</span><div class="n">Nome dell'app</div><div class="d">Descrizione in una riga, facoltativa</div></div>
+   <div class="s-ctx"><span class="m">3</span><div class="lbl">Lavori su</div><div class="sel"><span>Cliente o progetto</span><span>▾</span></div></div>
+   <div class="s-new"><span class="m">4</span><div class="btn-o"><span>+</span><span>Nuovo elemento</span></div></div>
+   <div class="s-nav"><span class="m">5</span>
+     <div class="grp">Gruppo uno</div>
+     <div class="it on"><i class="ic"></i>Panoramica</div>
+     <div class="it"><i class="ic"></i>Calendario</div>
+     <div class="it"><i class="ic"></i>Spunti<span class="cnt">5</span></div>
+     <div class="it"><i class="ic"></i>Approvazioni</div>
+     <div class="grp">Gruppo due</div>
+     <div class="it"><i class="ic"></i>Carica i dati</div>
+     <div class="it off"><i class="ic"></i>Report mensile<span class="tag">In arrivo</span></div>
+   </div>
+   <div class="s-foot"><span class="m">6</span><span>Versione 0.1.2 · Beta</span><span class="coll" title="Comprimi"></span></div>
+  </aside>
+  <div class="main">
+   <header class="top">
+     <span class="crumb"><span class="m">7</span>Gruppo uno / <b>Panoramica</b></span>
+     <span class="saved"><span class="m">8</span>Salvato alle 19:37</span>
+     <span class="tb sq"><span class="m">9</span>⌕</span>
+     <span class="tb"><span class="m">10</span>Commenti <span class="badge">2</span></span>
+     <span class="tb pr"><span class="m">11</span>Chiedi a Claude</span>
+     <span class="tb sq"><span class="m">12</span>?</span>
+     <span class="user"><span class="m">13</span><span class="av">MC</span>Nome Cognome ▾</span>
+   </header>
+   <div class="content">
+     <div class="ph"><span class="m">14</span>
+       <div><span class="chip">PRETITOLO</span><div class="h">Titolo della pagina</div><div class="s">Sottotitolo o data, una riga</div></div>
+       <span class="tb pr">Azione della pagina →</span>
+     </div>
+     <div class="free"><span class="m">15</span><div><b>Contenuto dell'app</b><br>Libero: cambia per ogni applicazione</div></div>
+   </div>
+  </div>
+ </div>
+</div></div>
+
+<div class="key"><span><i style="background:#2f2f2f"></i>Grigio scuro = fondo scuro del brand (oggi viola scuro)</span><span><i style="background:#dedede"></i>Grigio chiaro pieno = voce attiva e contatori (oggi lime)</span><span><i style="background:#3b3b3b"></i>Bottone scuro = azione principale (oggi bluette)</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 4px,#ccc 4px 5px)"></i>Tratteggio = zona libera della singola app</span></div>
+
+<div class="legend">
+ <ol>
+  <li><span class="m">1</span><div><b>Testata</b>Logo dell'ecosistema a sinistra, pulsante a griglia per passare da un'app all'altra a destra. Alta 64 px come la barra in alto. <span class="o">Obbligatoria.</span></div></li>
+  <li><span class="m">2</span><div><b>Nome dell'app</b>In serif, massimo due righe. Sotto, una riga di descrizione. Il nome dell'utente non va qui. <span class="o">Obbligatorio; descrizione facoltativa.</span></div></li>
+  <li><span class="m">3</span><div><b>Contesto di lavoro</b>Selettore del cliente, brand o progetto su cui si lavora: cambia i dati di tutta l'app. <span class="o">Facoltativo, solo se l'app ha più contesti.</span></div></li>
+  <li><span class="m">4</span><div><b>Azione di creazione</b>Un solo bottone «+ Nuovo …» per l'oggetto principale dell'app (post, video, proposta). Non si ripete come voce di menu. <span class="o">Facoltativo.</span></div></li>
+  <li><span class="m">5</span><div><b>Navigazione</b>Voci raggruppate, ognuna con icona ed etichetta. Un solo livello: niente sottomenu. A destra della voce può stare un contatore o il tag «In arrivo». <span class="o">Obbligatoria.</span></div></li>
+  <li><span class="m">6</span><div><b>Piede</b>Versione e fase del rilascio a sinistra, pulsante per comprimere la barra a destra. Nient'altro. <span class="o">Obbligatorio.</span></div></li>
+ </ol>
+ <ol>
+  <li><span class="m">7</span><div><b>Dove sei</b>Gruppo / pagina. Nelle app a passi diventa «Passo 3 di 11». <span class="o">Obbligatorio.</span></div></li>
+  <li><span class="m">8</span><div><b>Stato del salvataggio</b>«Salvato alle 19:37», «Salvataggio…», «Non salvato». <span class="o">Solo se l'app salva bozze.</span></div></li>
+  <li><span class="m">9</span><div><b>Ricerca</b>Cerca dentro l'app. <span class="o">Facoltativa.</span></div></li>
+  <li><span class="m">10</span><div><b>Commenti</b>Un solo bottone con il numero di commenti aperti; apre il pannello a destra, dove si legge e si scrive. <span class="o">Obbligatorio.</span></div></li>
+  <li><span class="m">11</span><div><b>Chiedi a Claude</b>L'assistente non galleggia più sul contenuto: sta qui e apre lo stesso pannello a destra. <span class="o">Se l'app ha l'assistente.</span></div></li>
+  <li><span class="m">12</span><div><b>Aiuto</b>Guida dell'app e segnalazione di problemi. <span class="o">Obbligatorio.</span></div></li>
+  <li><span class="m">13</span><div><b>Utente</b>Iniziali, nome e menu (profilo, ruolo, esci). Sempre ultimo a destra. <span class="o">Obbligatorio.</span></div></li>
+  <li><span class="m">14</span><div><b>Intestazione della pagina</b>Pretitolo, titolo, sottotitolo, azione della pagina a destra. <span class="o">Consigliata: è già in tre app su quattro.</span></div></li>
+  <li><span class="m">15</span><div><b>Contenuto</b>Area libera di ogni app.</div></li>
+ </ol>
+</div>
+
+<!-- ================= CONFRONTO ================= -->
+<h2 id="confronto">Confronto con le app di oggi</h2>
+<p>Le quattro app partono dalla stessa idea (barra viola, voce attiva lime) ma ognuna mette in posti diversi utente, commenti, azioni e versione. L'ultima colonna è la regola nuova.</p>
+<div class="scroll">
+<table class="stack" style="min-width:860px">
+<thead><tr><th>Elemento</th><th>LinkedIn Personal</th><th>LinkedIn Company</th><th>Video Making</th><th>Proposal Designer</th><th>Standard</th></tr></thead>
+<tbody>
+<tr><td>Logo</td><td>Sì, grande</td><td>No</td><td>Sì, grande</td><td>Sì, piccolo</td><td class="std">Sempre, nella testata da 64 px</td></tr>
+<tr><td>Nome dell'app</td><td>Serif, due righe</td><td>Serif + descrizione</td><td>Serif</td><td>Serif + «Gruppo OpenEconomics»</td><td class="std">Serif + descrizione facoltativa</td></tr>
+<tr><td>Cambio app</td><td>No</td><td>No</td><td>No</td><td>No</td><td class="std">Pulsante a griglia accanto al logo</td></tr>
+<tr><td>Contesto</td><td>No</td><td>«Brand su cui lavori»</td><td>No</td><td>No</td><td class="std">Slot facoltativo sotto il nome</td></tr>
+<tr><td>Utente</td><td>In alto a destra, evidenziato</td><td>Non visibile</td><td>Chip sotto il nome dell'app</td><td>Non visibile</td><td class="std">Sempre in alto a destra</td></tr>
+<tr><td>Azione «Nuovo»</td><td>Voce di menu</td><td>—</td><td>Voce di menu + bottone in pagina</td><td>Bottone nel piede</td><td class="std">Un bottone sopra la navigazione</td></tr>
+<tr><td>Etichette dei gruppi</td><td>Maiuscolo, lilla</td><td>Minuscolo, lime, grassetto</td><td>Maiuscolo, lilla</td><td>Nessuna (passi)</td><td class="std">Maiuscolo, 12 px, tenue</td></tr>
+<tr><td>Voce attiva</td><td>Lime con bordo blu</td><td>Lime pieno</td><td>Lime con bordo blu</td><td>Lime pieno</td><td class="std">Fondo pieno, bordo solo per il focus da tastiera</td></tr>
+<tr><td>Contatori</td><td>No</td><td>Badge</td><td>No</td><td>No</td><td class="std">Badge a destra della voce</td></tr>
+<tr><td>Sezioni non pronte</td><td>«In progress» sul gruppo</td><td>—</td><td>—</td><td>—</td><td class="std">Tag «In arrivo» sulla voce, non cliccabile</td></tr>
+<tr><td>Commenti</td><td>Due bottoni in alto</td><td>—</td><td>Bottone nella sidebar</td><td>—</td><td class="std">Un bottone in alto, pannello a destra</td></tr>
+<tr><td>Assistente AI</td><td>Bottone fluttuante in basso</td><td>—</td><td>—</td><td>—</td><td class="std">Bottone in alto, stesso pannello</td></tr>
+<tr><td>Salvataggio</td><td>—</td><td>—</td><td>—</td><td>Nel piede della sidebar</td><td class="std">In alto, prima delle azioni</td></tr>
+<tr><td>Versione</td><td>«Release 0.1.2»</td><td>—</td><td>«Versione di prova · Fase A»</td><td>—</td><td class="std">Sempre nel piede</td></tr>
+<tr><td>Comprimi barra</td><td>Sì</td><td>No</td><td>Sì</td><td>No</td><td class="std">Sempre, nel piede</td></tr>
+<tr><td>Barra in alto</td><td>Assente, azioni sparse</td><td>Sottile, vuota</td><td>Assente</td><td>Assente</td><td class="std">Sempre, 64 px</td></tr>
+</tbody></table>
+</div>
+<p style="margin-top:14px;font-size:14px;color:var(--mute)">Da HubSpot prendiamo tre cose: utente, aiuto e strumenti globali raccolti nella barra in alto; il selettore di account per cambiare contesto; la barra compressa a sole icone con l'etichetta al passaggio del mouse.</p>
+
+<!-- ================= VARIANTI ================= -->
+<h2 id="varianti">Varianti</h2>
+<p>Stessa struttura, quattro situazioni. Nessuna variante sposta un elemento in un altro posto.</p>
+<div class="grid2">
+
+<figure>
+ <div class="wf mini"><div class="shell rail">
+  <aside class="side">
+   <div class="s-head"><span class="logo">L</span></div>
+   <div class="s-nav" style="padding:12px 8px">
+     <div class="it" style="justify-content:center"><span class="waffle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+     <div class="it"><b>+</b></div>
+     <div class="it on"><i class="ic"></i></div>
+     <div class="it"><i class="ic"></i><span class="tip">Calendario</span></div>
+     <div class="it"><i class="ic"></i></div>
+     <div class="it"><i class="ic"></i></div>
+   </div>
+   <div class="s-foot"><span class="coll" style="transform:scaleX(-1)"></span></div>
+  </aside>
+  <div class="main"><header class="top"><span class="crumb">Gruppo uno / <b>Panoramica</b></span><span class="user" style="margin-left:auto"><span class="av">MC</span></span></header><div class="content"><div class="free">Il contenuto si allarga</div></div></div>
+ </div></div>
+ <figcaption><b>Barra compressa.</b> 72 px, solo icone. L'etichetta compare al passaggio del mouse e al focus. Il contesto e il nome dell'app si nascondono; la scelta resta salvata per l'utente.</figcaption>
+</figure>
+
+<figure>
+ <div class="wf mini"><div class="shell">
+  <aside class="side">
+   <div class="s-head"><span class="logo">LOGO</span><span class="waffle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+   <div class="s-app"><div class="n">Nome dell'app</div></div>
+   <div class="s-nav">
+     <div class="it done"><span class="step">01</span>Proponente<span class="chk">fatto</span></div>
+     <div class="it done"><span class="step">02</span>Cliente e stile<span class="chk">fatto</span></div>
+     <div class="it on"><span class="step">03</span>Ricerca sul cliente</div>
+     <div class="it"><span class="step">04</span>Briefing</div>
+     <div class="it"><span class="step">05</span>Componenti</div>
+   </div>
+   <div class="s-foot"><span>Versione 0.4.0</span><span class="coll"></span></div>
+  </aside>
+  <div class="main"><header class="top"><span class="crumb"><b>Passo 3 di 11</b></span><span class="saved">Salvato alle 19:37</span><span class="user"><span class="av">MC</span></span></header><div class="content"><div class="free">Contenuto del passo<br>«Avanti» in fondo a destra</div></div></div>
+ </div></div>
+ <figcaption><b>Navigazione a passi</b> (procedure guidate come Proposal Designer). I gruppi diventano passi numerati: fatto, in corso, da fare. Bozze ed esempi vanno nel menu dell'azione di creazione, non nel piede.</figcaption>
+</figure>
+
+<figure>
+ <div class="wf mini"><div class="shell with-panel">
+  <aside class="side">
+   <div class="s-head"><span class="logo">LOGO</span></div>
+   <div class="s-nav"><div class="it on"><i class="ic"></i>Panoramica</div><div class="it"><i class="ic"></i>Calendario</div><div class="it"><i class="ic"></i>Spunti</div></div>
+  </aside>
+  <div class="main"><header class="top" style="padding:0 10px;gap:6px;justify-content:flex-end"><span class="tb" style="padding:0 8px">Commenti <span class="badge">2</span></span><span class="tb pr" style="padding:0 8px">Claude</span></header><div class="content" style="padding:16px"><div class="free">Il contenuto si stringe</div></div></div>
+  <aside class="rp"><div class="rp-h">Pannello <span>✕</span></div><div class="tabs"><span class="on">Commenti</span><span>Chiedi a Claude</span></div><div class="line"></div><div class="line s"></div><div class="line"></div><div class="line s"></div><div class="input"></div></aside>
+ </div></div>
+ <figcaption><b>Pannello a destra.</b> Commenti e Chiedi a Claude aprono lo stesso pannello da 400 px, con due schede. Il bottone in alto resta premuto finché il pannello è aperto.</figcaption>
+</figure>
+
+<figure>
+ <div class="wf" style="padding:24px;background:#f7f7f7">
+  <div class="phone">
+   <header class="top"><span class="burger"><i></i><i></i><i></i></span><b style="font-size:14px">Nome dell'app</b><span class="user" style="margin-left:auto;border:0"><span class="av">MC</span></span></header>
+   <div class="scrim"></div>
+   <div class="drawer">
+     <div class="s-app" style="padding:14px"><div class="n" style="font-size:20px">Nome dell'app</div></div>
+     <div class="s-nav"><div class="it on"><i class="ic"></i>Panoramica</div><div class="it"><i class="ic"></i>Calendario</div><div class="it"><i class="ic"></i>Spunti<span class="cnt">5</span></div><div class="it"><i class="ic"></i>Approvazioni</div></div>
+     <div class="s-foot"><span>Versione 0.1.2</span></div>
+   </div>
+  </div>
+ </div>
+ <figcaption><b>Sotto i 900 px.</b> La barra laterale diventa un cassetto aperto dal pulsante a tre linee. In alto restano solo menu, nome dell'app e utente; commenti, Claude e aiuto passano nel menu utente.</figcaption>
+</figure>
+</div>
+
+<!-- ================= STATI ================= -->
+<h2 id="stati">Stati delle voci</h2>
+<p>Un solo modo di mostrare ogni stato, uguale in tutte le app.</p>
+<div class="wf states" style="padding:16px;background:#2f2f2f">
+ <div class="side"><div class="cap">Normale</div><div class="it"><i class="ic"></i>Calendario</div></div>
+ <div class="side"><div class="cap">Passaggio del mouse</div><div class="it hov"><i class="ic"></i>Calendario</div></div>
+ <div class="side"><div class="cap">Attiva</div><div class="it on"><i class="ic"></i>Calendario</div></div>
+ <div class="side"><div class="cap">Focus da tastiera</div><div class="it focus"><i class="ic"></i>Calendario</div></div>
+ <div class="side"><div class="cap">Con contatore</div><div class="it"><i class="ic"></i>Spunti<span class="cnt">5</span></div></div>
+ <div class="side"><div class="cap">In arrivo</div><div class="it off"><i class="ic"></i>Report<span class="tag">In arrivo</span></div></div>
+</div>
+
+<!-- ================= CAMBIO APP ================= -->
+<h2 id="cambio-app">Cambio app</h2>
+<p>Il pulsante a griglia nella testata apre l'elenco delle app dell'ecosistema a cui l'utente ha accesso. È l'unico elemento nuovo per tutte le app: oggi per passare da una all'altra serve un altro link.</p>
+<div class="scroll"><div class="wf" style="min-width:760px">
+ <div class="switch">
+  <aside class="side">
+   <div class="s-head" style="position:relative"><span class="logo">LOGO</span><span class="waffle" style="outline:2px solid #fff"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+   <div class="s-app"><div class="n">Video Making</div></div>
+   <div class="s-nav"><div class="it on"><i class="ic"></i>Panoramica</div></div>
+  </aside>
+  <div class="main"><header class="top"><span class="crumb"><b>Panoramica</b></span></header><div class="content"><div class="free"></div></div></div>
+ </div>
+ <div class="pop">
+  <div class="pop-h">Le tue app</div>
+  <div class="app"><span class="sq"></span><div>LinkedIn Personal Branding<small>Piano editoriale personale</small></div></div>
+  <div class="app"><span class="sq"></span><div>LinkedIn Company Pages<small>Pagine aziendali</small></div></div>
+  <div class="app cur"><span class="sq"></span><div>Video Making<small>Video dei progetti</small></div></div>
+  <div class="app"><span class="sq"></span><div>Proposal Designer<small>Proposte e offerte</small></div></div>
+  <div class="app" style="border:0;color:#777">Tutte le app →</div>
+ </div>
+</div></div>
+
+<!-- ================= REGOLE ================= -->
+<h2 id="regole">Regole e misure</h2>
+<div class="grid2">
+<div>
+<h3>Dove va cosa</h3>
+<table class="stack">
+<thead><tr><th>Se è…</th><th>Va…</th></tr></thead>
+<tbody>
+<tr><td>Una sezione dell'app</td><td>Nella navigazione della barra laterale</td></tr>
+<tr><td>La creazione dell'oggetto principale</td><td>Nel bottone «+ Nuovo» sopra la navigazione</td></tr>
+<tr><td>Un'azione che vale solo per la pagina</td><td>Nell'intestazione della pagina, a destra</td></tr>
+<tr><td>Un'azione che vale ovunque (commenti, Claude, aiuto)</td><td>Nella barra in alto</td></tr>
+<tr><td>Chi è l'utente</td><td>In alto a destra, sempre ultimo</td></tr>
+<tr><td>Su quale cliente o brand si lavora</td><td>Nel selettore di contesto</td></tr>
+<tr><td>Versione e fase di rilascio</td><td>Nel piede della barra laterale</td></tr>
+<tr><td>Stato del salvataggio</td><td>Nella barra in alto, prima delle azioni</td></tr>
+<tr><td>Un contenuto che si legge o si scrive accanto alla pagina</td><td>Nel pannello a destra</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Misure</h3>
+<table class="stack">
+<thead><tr><th>Elemento</th><th>Valore</th></tr></thead>
+<tbody>
+<tr><td>Barra laterale</td><td>280 px aperta, 72 px compressa, a tutta altezza, fissa</td></tr>
+<tr><td>Testata della barra e barra in alto</td><td>64 px, allineate</td></tr>
+<tr><td>Voce di navigazione</td><td>44 px di altezza, icona 20 px, 12 px tra icona ed etichetta</td></tr>
+<tr><td>Etichetta di gruppo</td><td>12 px, maiuscolo, 24 px di spazio sopra</td></tr>
+<tr><td>Bottoni della barra in alto</td><td>36 px di altezza, 8 px tra uno e l'altro</td></tr>
+<tr><td>Pannello a destra</td><td>400 px, spinge il contenuto</td></tr>
+<tr><td>Cassetto mobile</td><td>Sotto i 900 px</td></tr>
+<tr><td>Voci per barra</td><td>Al massimo 12; oltre, si raggruppano diversamente</td></tr>
+<tr><td>Testo più piccolo</td><td>12 px</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h3>Prima di vestirlo col brand</h3>
+<p>Il wireframe è volutamente neutro. Quando si passa al DS va aggiunta al design system una variante scura della navigazione dashboard: oggi <code>.oe-dashnav</code> è chiara, con un filetto sulla voce attiva, mentre le app usano il fondo viola scuro con la voce attiva lime.</p>
+</main>
+</body>
+</html>
